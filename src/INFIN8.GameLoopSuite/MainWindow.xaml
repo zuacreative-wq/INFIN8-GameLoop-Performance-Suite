@@ -1,0 +1,90 @@
+<Window x:Class="INFIN8.GameLoopSuite.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="INFIN8 GameLoop Performance Suite" Height="780" Width="1280"
+        MinHeight="680" MinWidth="1080" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}" Foreground="{StaticResource TextBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#0E141E" Padding="22">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="INFIN8" FontSize="29" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock Text="GAMELOOP SUITE" FontSize="10" CharacterSpacing="180" Foreground="{StaticResource MutedBrush}" Margin="2,0,0,34"/>
+                    <TextBlock Text="WORKSPACE" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" Margin="0,0,0,12"/>
+                    <Border Background="#1B2A37" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                        <TextBlock Text="◈   Overview" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                    </Border>
+                    <TextBlock Text="▣   GameLoop" Margin="12,12" Foreground="#C4CFDD"/>
+                    <TextBlock Text="▤   Display &amp; Graphics" Margin="12,12" Foreground="#C4CFDD"/>
+                    <TextBlock Text="⌁   Mouse &amp; Keys" Margin="12,12" Foreground="#C4CFDD"/>
+                    <TextBlock Text="⚡   Boost Lab" Margin="12,12" Foreground="#C4CFDD"/>
+                    <TextBlock Text="▧   Storage &amp; Backup" Margin="12,12" Foreground="#C4CFDD"/>
+                    <TextBlock Text="✓   PC Check" Margin="12,12" Foreground="#C4CFDD"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Height="1" Background="#263244" Margin="0,0,0,14"/>
+                    <TextBlock Text="INDEPENDENT BUILD • v0.1.0" FontSize="10" Foreground="{StaticResource MutedBrush}"/>
+                    <TextBlock Text="Safe, reversible, transparent." FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="34,28,34,32">
+                <DockPanel Margin="0,0,0,24">
+                    <StackPanel>
+                        <TextBlock Text="System Overview" FontSize="27" FontWeight="Bold"/>
+                        <TextBlock Text="Read-only hardware and GameLoop discovery. No system tweaks are applied." Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <Button DockPanel.Dock="Right" Content="Refresh Scan" Click="Refresh_Click" VerticalAlignment="Center"/>
+                </DockPanel>
+
+                <UniformGrid Columns="3" Rows="1" Margin="0,0,0,18">
+                    <Border Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="18" Margin="0,0,12,0">
+                        <StackPanel><TextBlock Text="PROCESSOR" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold"/><TextBlock x:Name="CpuText" Text="Scanning..." FontSize="16" FontWeight="SemiBold" Margin="0,10,0,0" TextWrapping="Wrap"/></StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="18" Margin="0,0,12,0">
+                        <StackPanel><TextBlock Text="GRAPHICS ADAPTER" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold"/><TextBlock x:Name="GpuText" Text="Scanning..." FontSize="16" FontWeight="SemiBold" Margin="0,10,0,0" TextWrapping="Wrap"/></StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="18">
+                        <StackPanel><TextBlock Text="SYSTEM MEMORY" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold"/><TextBlock x:Name="MemoryText" Text="Scanning..." FontSize="16" FontWeight="SemiBold" Margin="0,10,0,0"/></StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <Border Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="22" Margin="0,0,0,18">
+                    <StackPanel>
+                        <DockPanel><TextBlock Text="GameLoop Installation" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Name="GameLoopStatus" Text="Checking..." Foreground="{StaticResource AccentBrush}" DockPanel.Dock="Right" VerticalAlignment="Center"/></DockPanel>
+                        <TextBlock x:Name="GameLoopPath" Text="Searching common install locations..." Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,12,0,6"/>
+                        <TextBlock x:Name="GameLoopVersion" Text="Version: —" Foreground="#D7E0EA"/>
+                    </StackPanel>
+                </Border>
+
+                <Grid Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="22" Margin="0,0,9,0">
+                        <StackPanel>
+                            <TextBlock Text="Safety-first tools" FontSize="18" FontWeight="SemiBold"/>
+                            <TextBlock Text="The first release only detects your PC and backs up GameLoop JSON configuration files. It does not modify GameLoop, PUBG, Windows settings, or other drives." Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,10,0,16"/>
+                            <Button Content="Back Up GameLoop Config" HorizontalAlignment="Left" Click="Backup_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="22" Margin="9,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Windows Environment" FontSize="18" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="WindowsText" Text="Detecting Windows..." Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,10,0,8"/>
+                            <TextBlock x:Name="ArchitectureText" Text="Architecture: —" Foreground="#D7E0EA"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <Border Background="#17251F" BorderBrush="#285342" BorderThickness="1" CornerRadius="10" Padding="15">
+                    <TextBlock Text="BUILD STATUS: FOUNDATION / READ-ONLY MILESTONE. Display profiles, FPS controls, keymap tools and boost actions are intentionally not active until their settings formats and rollback paths are verified." Foreground="#B8E8D4" TextWrapping="Wrap"/>
+                </Border>
+                <TextBlock x:Name="FooterStatus" Text="Ready." Foreground="{StaticResource MutedBrush}" Margin="0,14,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
